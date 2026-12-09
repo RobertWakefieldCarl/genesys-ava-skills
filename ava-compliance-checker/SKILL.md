@@ -8,7 +8,7 @@ description: >-
   Does not replace ava-corner-cases.
 disable-model-invocation: true
 metadata:
-  version: 1.11.0
+  version: 1.12.0
   reference_document: assets/AI_and_Virtual_Agent_Laws_Cases_and_Compliance_Standards.md
 ---
 
@@ -18,7 +18,7 @@ Turn **AVA evaluation output** (`scorecard.json` from **[ava-evaluate](../ava-ev
 
 `<SkillDir>/assets/AI_and_Virtual_Agent_Laws_Cases_and_Compliance_Standards.md`
 
-(*AI and Virtual Agent Laws, Court Cases and Compliance Standards*, **v1.11 November 2026** — Genesys on-ramp §1.12, standards §§3.15–3.20, catalog 1.1; prior v1.8 messaging §§1.11/3.14; v1.7 worldwide depth; v1.6 OWASP/ADA).
+(*AI and Virtual Agent Laws, Court Cases and Compliance Standards*, **v1.12 December 2026** — six-region research refresh with primary-source checks; v1.11 on-ramp §1.12, §§3.15–3.20; geographic/messaging sectors in skill).
 
 Mapping uses **`<SkillDir>/data/evidence-map.json`** (Parts 1–3). Do not import external compliance corpora unless the user replaces the bundled MD.
 

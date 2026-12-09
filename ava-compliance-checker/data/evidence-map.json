@@ -1,7 +1,7 @@
 {
   "schema_version": "1.7",
   "source_bundled": "assets/AI_and_Virtual_Agent_Laws_Cases_and_Compliance_Standards.md",
-  "source_document_version": "1.11 (November 2026)",
+  "source_document_version": "1.12 (December 2026)",
   "notes": "Controls use sectors and regions. Use --regions for geographic scope (multi); universal rows always apply.",
   "evaluation_suite_labels": {
     "functional": "Product / workflow eval — full commercial theme set",

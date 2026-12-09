@@ -8,7 +8,7 @@ The generator:
 
 1. Loads scenario pass/fail text from the scorecard.
 2. Matches keywords and failure patterns to **control themes** in `data/evidence-map.json`.
-3. Cites **only** the bundled research compendium (`assets/AI_and_Virtual_Agent_Laws_Cases_and_Compliance_Standards.md`, currently **v1.8**).
+3. Cites **only** the bundled research compendium (`assets/AI_and_Virtual_Agent_Laws_Cases_and_Compliance_Standards.md`, currently **v1.12**).
 4. Writes artifacts under `axl-sessions/AXL-<customer>/compliance/<run-id>/` (scorecard snapshot, MD copy, `compliance-run.json`, reports).
 
 **Not legal advice.** Reports include a Genesys disclaimer; counsel must confirm applicability.
