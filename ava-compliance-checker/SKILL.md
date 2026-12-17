@@ -8,7 +8,7 @@ description: >-
   Does not replace ava-corner-cases.
 disable-model-invocation: true
 metadata:
-  version: 1.12.0
+  version: 1.13.0
   reference_document: assets/AI_and_Virtual_Agent_Laws_Cases_and_Compliance_Standards.md
 ---
 
@@ -18,7 +18,7 @@ Turn **AVA evaluation output** (`scorecard.json` from **[ava-evaluate](../ava-ev
 
 `<SkillDir>/assets/AI_and_Virtual_Agent_Laws_Cases_and_Compliance_Standards.md`
 
-(*AI and Virtual Agent Laws, Court Cases and Compliance Standards*, **v1.12 December 2026** — six-region research refresh with primary-source checks; v1.11 on-ramp §1.12, §§3.15–3.20; geographic/messaging sectors in skill).
+(*AI and Virtual Agent Laws, Court Cases and Compliance Standards*, **v1.13 December 16, 2026** — Manatt health-AI tracker, TCPA.com and TCPAWorld chatbot and FCC items; prior v1.12 six-region refresh; on-ramp §1.12, §§3.15–3.20).
 
 Mapping uses **`<SkillDir>/data/evidence-map.json`** (Parts 1–3). Do not import external compliance corpora unless the user replaces the bundled MD.
 
@@ -236,7 +236,7 @@ Edit **`data/evidence-map.json`**: keywords, `sectors`, `possible_fines`, citati
 
 | Path | Role |
 |------|------|
-| `assets/AI_and_Virtual_Agent_Laws_Cases_and_Compliance_Standards.md` | Sole legal/compatibility source (v1.8) |
+| `assets/AI_and_Virtual_Agent_Laws_Cases_and_Compliance_Standards.md` | Sole legal/compatibility source (v1.13) |
 | `references/skill-overview.md` / `.html` | Coverage, workflow, and CLI switch reference (HTML for facilitators) |
 | `data/ava-market-verticals.json` | Vertical → sector + optional `ava-role` |
 | `data/evidence-map.json` | Keyword → control → remediation |

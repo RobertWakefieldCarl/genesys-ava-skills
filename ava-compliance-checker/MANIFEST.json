@@ -1,11 +1,11 @@
 {
   "name": "ava-compliance-checker",
-  "version": "1.12.0",
+  "version": "1.13.0",
   "bundledReferenceDocument": {
     "path": "assets/AI_and_Virtual_Agent_Laws_Cases_and_Compliance_Standards.md",
     "title": "AI and Virtual Agent Laws, Court Cases and Compliance Standards",
-    "sha256": "f057af4169efff4b6b061c65554cad775aebf46869f2b6c9724f3a6474243f76",
-    "note": "Sole legal/compliance corpus; v1.12 December 2026 (six-region research refresh, primary-source checks)."
+    "sha256": "f39bc83d3f675e4041ee1db6e6777c55b7e7e03a175cca108278191a19a4eb69",
+    "note": "Sole legal/compliance corpus; v1.13 December 16, 2026 (Manatt health-AI tracker, TCPA.com, TCPAWorld chatbot and FCC proposals)."
   },
   "description": "Map ava-evaluate scorecards to bundled law/case/standards themes; sector and multi-region geographic scope; compliance artifacts under axl-sessions/AXL-*/compliance/.",
   "author": "Stern (custom)",

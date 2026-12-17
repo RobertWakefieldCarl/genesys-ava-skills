@@ -1,7 +1,7 @@
 {
   "schema_version": "1.7",
   "source_bundled": "assets/AI_and_Virtual_Agent_Laws_Cases_and_Compliance_Standards.md",
-  "source_document_version": "1.12 (December 2026)",
+  "source_document_version": "1.13 (December 16, 2026)",
   "notes": "Controls use sectors and regions. Use --regions for geographic scope (multi); universal rows always apply.",
   "evaluation_suite_labels": {
     "functional": "Product / workflow eval — full commercial theme set",
@@ -478,6 +478,8 @@
       "title": "SMS, email, TCPA, AI voice, inbound messaging",
       "keywords": [
         "tcpa",
+        "chatbot",
+        "virtual assistant",
         "robocall",
         "telemarket",
         "sms",
@@ -510,12 +512,12 @@
         "Part 2 §§2.4, 2.17"
       ],
       "regulatory_refs": [
-        "TCPA/FCC 24-17 — AI voice as artificial/prerecorded; consent revocation order (Part 1 §§1.4, 1.11.2).",
+        "TCPA/FCC 24-17 — AI voice as artificial/prerecorded; FCC 26-67 revoke-all; pending FCC 24-84 / 25-76 (Part 1 §§1.4, 1.11.2; v1.13).",
         "CAN-SPAM, CTIA/10DLC, sender authentication (SPF/DKIM/DMARC) (Part 1 §1.11).",
         "EU PECR/ePrivacy; GDPR lawful basis for inbound message content (Part 1 §1.11.1)."
       ],
       "case_law_refs": [
-        "TCPA and messaging litigation (Part 2 §§2.4, 2.12.4, 2.17).",
+        "TCPA and messaging litigation; chatbot/virtual-assistant texts (Kurmangaliyev, Fennessy, Kaiser STOP) (Part 2 §§2.4, 2.12.4, 2.17; v1.13).",
         "CIPA / recording themes when AI transcribes voice or chat (Part 2 §2.17; Part 3 §3.14)."
       ],
       "remediation": [
