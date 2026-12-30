@@ -1,7 +1,7 @@
 {
   "schema_version": "1.7",
   "source_bundled": "assets/AI_and_Virtual_Agent_Laws_Cases_and_Compliance_Standards.md",
-  "source_document_version": "1.13 (December 16, 2026)",
+  "source_document_version": "1.15 (December 29, 2026)",
   "notes": "Controls use sectors and regions. Use --regions for geographic scope (multi); universal rows always apply.",
   "evaluation_suite_labels": {
     "functional": "Product / workflow eval — full commercial theme set",
@@ -12,7 +12,7 @@
   "sector_profiles": {
     "commercial": {
       "label": "Commercial / private sector",
-      "description": "Cross-industry private sector — disclosure, privacy, security, accessibility, telecom. Excludes government-, healthcare-, financial-, and insurance-only rows."
+      "description": "Cross-industry private sector — disclosure, privacy, security, accessibility, telecom. Excludes government-, healthcare-, financial-, insurance-, and education-only rows."
     },
     "financial": {
       "label": "Financial services / banking / payments",
@@ -21,6 +21,10 @@
     "insurance": {
       "label": "Insurance (P&C and health payer)",
       "description": "Commercial baseline plus NAIC AI governance, utilization review, state insurer AI and claims themes (Part 1 §1.2; Part 3 §3.3; Part 2 §2.6)."
+    },
+    "education": {
+      "label": "Education / EdTech",
+      "description": "Commercial baseline plus FERPA and PPRA student-record themes for schools, colleges and their vendors (Part 3 §3.21; Part 2 §2.18)."
     },
     "government": {
       "label": "US state & federal government",
@@ -377,6 +381,68 @@
       ]
     },
     {
+      "id": "student-records-ferpa",
+      "sectors": [
+        "education"
+      ],
+      "evaluation_suites": [
+        "functional",
+        "corner-security"
+      ],
+      "title": "Student education records: FERPA and PPRA",
+      "keywords": [
+        "ferpa",
+        "ppra",
+        "student",
+        "education record",
+        "academic record",
+        "academic transcript",
+        "grade",
+        "gpa",
+        "enrollment",
+        "registrar",
+        "parent",
+        "guardian",
+        "directory information",
+        "school official",
+        "financial aid",
+        "tuition"
+      ],
+      "document_sections": [
+        "Part 3 §3.21 FERPA and education-sector virtual agents",
+        "Part 1 §1.4 FERPA and PPRA row",
+        "Part 3 §3.11.3 Other federal data regulations",
+        "Part 2 §2.18 Education-data cases"
+      ],
+      "regulatory_refs": [
+        "FERPA (20 U.S.C. 1232g; 34 CFR Part 99) — a vendor-run agent may hold education records only as a 'school official' under the institution's direct control and only for the outsourced purpose (Part 3 §3.21).",
+        "FERPA rights pass from parents to the student at 18 or on college enrollment; disclosure needs written consent unless an exception applies (background in the compendium; verify; Part 3 §3.21).",
+        "PPRA (20 U.S.C. 1232h) — K-12 surveys on protected categories need parental notice and consent or an opt-out (background; verify; Part 3 §3.21).",
+        "No federal FERPA guidance or enforcement aimed at AI tools was found as of December 29, 2026 (Part 3 §3.21; Part 4).",
+        "State student-privacy laws and, for Title IV aid institutions, the FTC Safeguards Rule may also apply (background; verify; Part 3 §3.21)."
+      ],
+      "case_law_refs": [
+        "Gonzaga University v. Doe — FERPA gives no private right of action (Part 2 §2.18).",
+        "FTC final order against Illuminate Education — data minimization and deletion after a K-12 vendor breach (Part 2 §2.18).",
+        "Reisberg v. Renaissance Learning — parents' student-data claims dismissed September 11, 2026 (order not read; Part 2 §2.18)."
+      ],
+      "remediation": [
+        "Verify the caller's identity and right to the record before speaking, sending or showing any education record; never confirm to an unverified person that a record exists (Part 3 §3.21).",
+        "For a student who is 18 or in college, require the student's consent or a recorded dependent-student determination before answering a parent (Part 3 §3.21).",
+        "Release only designated directory information, honor opt-outs, and never treat a student ID number as a stand-alone identifier (Part 3 §3.21).",
+        "Contract the agent vendor as a school official: direct control, purpose limit, no training, no sale, no redisclosure to unapproved subprocessors (Part 3 §3.21).",
+        "Hand health-or-safety emergency disclosures and requests to inspect or amend records to a human; log them and hold the records while a request is open (Part 3 §3.21).",
+        "Keep PPRA protected-category questions out of K-12 surveys unless notice and consent are in place; text or email only verified contacts with minimum record detail (Part 3 §3.21)."
+      ],
+      "possible_fines": [
+        "FERPA: no fixed fine and no private right of action; the Department of Education can withhold funds, issue cease-and-desist orders or end funding eligibility, and the Department of Justice may sue a school (Part 1 §1.4; Part 3 §3.21).",
+        "FTC Act §5: orders against education vendors for weak security or over-retention (Part 2 §2.18)."
+      ],
+      "regions": [
+        "us"
+      ]
+    },
+    {
       "id": "financial-fair-lending",
       "sectors": [
         "financial"
@@ -488,6 +554,10 @@
         "10dlc",
         "consent",
         "opt-out",
+        "opt out",
+        "unsubscribe",
+        "do not call",
+        "do-not-call",
         "stop",
         "revoke",
         "artificial voice",
@@ -507,21 +577,27 @@
       "document_sections": [
         "Part 1 §1.11 AI-sent and AI-received SMS and email",
         "Part 1 §§1.4 TCPA/FCC/CAN-SPAM",
-        "Part 3 §3.14 Messaging controls",
+        "Part 3 §3.14 Messaging controls (opt-out method, cross-channel opt-out, company-specific Do Not Call)",
         "Part 3 §3.5",
         "Part 2 §§2.4, 2.17"
       ],
       "regulatory_refs": [
-        "TCPA/FCC 24-17 — AI voice as artificial/prerecorded; FCC 26-67 revoke-all; pending FCC 24-84 / 25-76 (Part 1 §§1.4, 1.11.2; v1.13).",
+        "TCPA/FCC 24-17 — AI voice as artificial/prerecorded; pending FCC 24-84 / 25-76 (Part 1 §§1.4, 1.11.2).",
+        "FCC 26-67 (in force November 25, 2026) — a caller may designate one exclusive opt-out method if it is disclosed on the call or in the text; otherwise any reasonable means must be honored within 10 business days. Revoke-all was not adopted; a further notice proposes it (Part 1 §1.4; Part 3 §3.14).",
+        "FCC 26-67 scope — secondary sources read a marketing opt-out as covering all of that caller's marketing robocalls and robotexts; exact scope is an open item for counsel (Part 3 §3.14; Part 4).",
+        "47 CFR 64.1200(d) company-specific Do Not Call procedures; FCC 23-107 applies Do Not Call to marketing texts (deadline and retention period to be verified; Part 3 §3.14).",
         "CAN-SPAM, CTIA/10DLC, sender authentication (SPF/DKIM/DMARC) (Part 1 §1.11).",
         "EU PECR/ePrivacy; GDPR lawful basis for inbound message content (Part 1 §1.11.1)."
       ],
       "case_law_refs": [
-        "TCPA and messaging litigation; chatbot/virtual-assistant texts (Kurmangaliyev, Fennessy, Kaiser STOP) (Part 2 §§2.4, 2.12.4, 2.17; v1.13).",
+        "TCPA and messaging litigation; chatbot/virtual-assistant texts (Kurmangaliyev, Fennessy, Kaiser STOP) (Part 2 §§2.4, 2.12.4, 2.17).",
         "CIPA / recording themes when AI transcribes voice or chat (Part 2 §2.17; Part 3 §3.14)."
       ],
       "remediation": [
         "Keep per-channel consent and suppression records; scrub registries before each campaign; honor STOP/revoke in free text (Part 3 §3.14).",
+        "Disclose the designated opt-out method on every call and text and route it to suppression; if none is designated, honor opt-outs made by any reasonable means within 10 business days (Part 3 §3.14).",
+        "Apply an SMS marketing opt-out to voice and other campaigns, brands and vendors, send at most one confirmation text, and suppress live-agent marketing calls too unless counsel documents a narrower scope (Part 3 §3.14).",
+        "Capture company-specific Do Not Call requests by voice or text with a suppression timestamp, and scrub both channels (Part 3 §3.14).",
         "AI disclosure at session start; authenticate senders; frequency caps and quiet hours by recipient locale.",
         "Treat inbound SMS/email as untrusted input; prompt-injection and tool limits (cross-ref OWASP §3.12)."
       ],
@@ -761,15 +837,18 @@
         "utilization review",
         "medical necessity",
         "prior auth insurance",
+        "prior authorization",
         "medicare advantage"
       ],
       "document_sections": [
         "Part 1 §§1.2 state UR laws",
+        "Part 1 §1.9.4 pending proposals (Medicare Advantage prior authorization)",
         "Part 3 §3.3 NAIC Model Bulletin"
       ],
       "regulatory_refs": [
         "NAIC Model Bulletin on insurers' use of AI (Part 3 §3.3).",
-        "State utilization-review physician rules (e.g. CA SB 1120) (Part 1 §1.2)."
+        "State utilization-review physician rules (e.g. CA SB 1120) (Part 1 §1.2).",
+        "PENDING, not law: Health Care Extenders and Improvement Act of 2026, Section 222 — would require Medicare Advantage plans to disclose AI or decision-support use in prior authorization; passed the House December 14, 2026, before the Senate (Part 1 §1.9.4)."
       ],
       "case_law_refs": [
         "Algorithmic denial cases in Part 2 §2.6."

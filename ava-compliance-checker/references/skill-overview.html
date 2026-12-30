@@ -3,7 +3,7 @@
 <head>
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
-  <title>ava-compliance-checker — skill overview (v1.13.0)</title>
+  <title>ava-compliance-checker — skill overview (v1.15.0)</title>
   <style>
     :root {
       --border: #c5d4e8;
@@ -110,6 +110,7 @@
     .muted { color: #546e7a; font-size: 0.9rem; }
     .tag-fin { color: #1565c0; font-weight: 600; }
     .tag-ins { color: #6a1b9a; font-weight: 600; }
+    .tag-edu { color: #00695c; font-weight: 600; }
     .tag-hc { color: #2e7d32; font-weight: 600; }
     .tag-gov { color: #c62828; font-weight: 600; }
     @media print {
@@ -124,8 +125,8 @@
     <h1>ava-compliance-checker</h1>
     <p>Skill overview — Genesys Cloud AVA compliance assessment from <code>scorecard.json</code></p>
     <p>
-      <span class="pill">Skill v1.13.0</span>
-      <span class="pill">Compendium v1.13</span>
+      <span class="pill">Skill v1.15.0</span>
+      <span class="pill">Compendium v1.15</span>
     </p>
   </header>
 
@@ -156,8 +157,8 @@
   <section class="section" id="covers">
     <h2>What it covers</h2>
     <p class="muted">
-      US federal, state, and local law; EU/UK/worldwide; AI SMS/email (§1.11); court cases (§§2.12–2.17);
-      organizational standards (PCI, HIPAA, FedRAMP, OWASP §3.12, ADA §3.13, messaging §3.14, IRS 1075, NAIC, GLBA/NYDFS).
+      US federal, state, and local law; EU/UK/worldwide; AI SMS/email (§1.11); court cases (§§2.12–2.18);
+      organizational standards (PCI, HIPAA, FedRAMP, OWASP §3.12, ADA §3.13, messaging §3.14, IRS 1075, NAIC, GLBA/NYDFS, FERPA §3.21).
     </p>
     <div class="table-wrap">
       <table>
@@ -172,6 +173,7 @@
           <tr><td><code>financial-fair-lending</code></td><td>ECOA / FCRA</td><td class="tag-fin">Financial</td></tr>
           <tr><td><code>financial-banking-safeguards</code></td><td>Part 3 §3.3, NYDFS Part 500</td><td class="tag-fin">Financial</td></tr>
           <tr><td><code>insurance-naic</code></td><td>NAIC AI bulletin, UR</td><td class="tag-ins">Insurance</td></tr>
+          <tr><td><code>student-records-ferpa</code></td><td>Part 3 §3.21 FERPA / PPRA, Part 2 §2.18</td><td class="tag-edu">Education</td></tr>
           <tr><td>HIPAA / PHI</td><td>Part 3 §3.2</td><td class="tag-hc">Healthcare</td></tr>
           <tr><td>FedRAMP / OMB / CJIS / IRS</td><td>Part 3 §§3.10–3.11</td><td class="tag-gov">Government</td></tr>
           <tr><td>OWASP LLM + Agentic 2026</td><td>Part 3 §3.12</td><td>Commercial+</td></tr>
@@ -211,11 +213,12 @@
       <table>
         <thead><tr><th>Switch</th><th>Profile</th></tr></thead>
         <tbody>
-          <tr><td><code>--commercial</code></td><td>Default; excludes government-, healthcare-, financial-, and insurance-only rows</td></tr>
+          <tr><td><code>--commercial</code></td><td>Default; excludes government-, healthcare-, financial-, insurance-, and education-only rows</td></tr>
           <tr><td><code>--government</code></td><td>Baseline + FedRAMP, OMB, CJIS, IRS 1075, DoD/CMMC</td></tr>
           <tr><td><code>--healthcare</code></td><td>Baseline + HIPAA, CMS, Section 1557, UR</td></tr>
           <tr><td><code>--financial</code></td><td>Baseline + PCI, ECOA/FCRA, GLBA/NYDFS</td></tr>
           <tr><td><code>--insurance</code></td><td>Baseline + NAIC AI governance, insurer UR/claims</td></tr>
+          <tr><td><code>--education</code></td><td>Baseline + FERPA/PPRA student records</td></tr>
           <tr><td><code>--sector &lt;name&gt;</code></td><td>Same values as above</td></tr>
           <tr><td><code>--market-vertical &lt;id&gt;</code></td><td>Sets sector (+ optional <code>--ava-role</code>); see <code>data/ava-market-verticals.json</code></td></tr>
         </tbody>
@@ -311,11 +314,11 @@ node scripts/generate-compliance-report.js ^
         </tbody>
       </table>
     </div>
-    <p class="muted">Rebuild distribution zip: <code>powershell -File scripts/package.ps1</code> → <code>dist/ava-compliance-checker-1.7.0.zip</code></p>
+    <p class="muted">Rebuild distribution zip: <code>powershell -File scripts/package.ps1</code> → <code>dist/ava-compliance-checker-1.15.0.zip</code></p>
   </section>
 
   <p class="muted" style="text-align:center;margin-top:1.5rem;">
-    Generated reference — ava-compliance-checker v1.13.0 · December 2026
+    Generated reference — ava-compliance-checker v1.15.0 · December 2026
   </p>
 
 </body>

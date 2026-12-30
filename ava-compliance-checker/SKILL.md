@@ -8,7 +8,7 @@ description: >-
   Does not replace ava-corner-cases.
 disable-model-invocation: true
 metadata:
-  version: 1.13.0
+  version: "1.15.0"
   reference_document: assets/AI_and_Virtual_Agent_Laws_Cases_and_Compliance_Standards.md
 ---
 
@@ -18,7 +18,7 @@ Turn **AVA evaluation output** (`scorecard.json` from **[ava-evaluate](../ava-ev
 
 `<SkillDir>/assets/AI_and_Virtual_Agent_Laws_Cases_and_Compliance_Standards.md`
 
-(*AI and Virtual Agent Laws, Court Cases and Compliance Standards*, **v1.13 December 16, 2026** — Manatt health-AI tracker, TCPA.com and TCPAWorld chatbot and FCC items; prior v1.12 six-region refresh; on-ramp §1.12, §§3.15–3.20).
+(*AI and Virtual Agent Laws, Court Cases and Compliance Standards*, **v1.15 December 29, 2026** — FERPA and PPRA for education agents in §3.21 and education-data cases in §2.18; prior v1.14 FCC 26-67 opt-out controls in §3.14; pending Medicare Advantage AI-disclosure proposal in §1.9.4; v1.13 Manatt, TCPA.com and TCPAWorld items; v1.12 six-region refresh; on-ramp §1.12, §§3.15–3.20).
 
 Mapping uses **`<SkillDir>/data/evidence-map.json`** (Parts 1–3). Do not import external compliance corpora unless the user replaces the bundled MD.
 
@@ -61,7 +61,7 @@ After Phase 1, **ask** whether they want the skill to help **mitigate** issues f
 2. Map to a **`--market-vertical`** id in **`data/ava-market-verticals.json`** (each row sets **sector** and may set **`--ava-role`**).
 3. If the generator prints `needsUserMarketVertical: true`, or you are unsure, **AskQuestion** (or ask on a live call):
 
-   > “Which market vertical should we use for this compliance pass — for example general commercial, financial services, healthcare payer/provider, government, telecom outbound, or domain brokerage?”
+   > “Which market vertical should we use for this compliance pass — for example general commercial, financial services, healthcare payer/provider, government, education, telecom outbound, or domain brokerage?”
 
    Use the labels from **`references/market-vertical-selection.md`**.
 
@@ -69,28 +69,29 @@ After Phase 1, **ask** whether they want the skill to help **mitigate** issues f
 
 Stdout may include `avaComplianceChecker: market_vertical_inference`.
 
-### Phase 0b — Sector profile (commercial | government | healthcare | financial | insurance)
+### Phase 0b — Sector profile (commercial | government | healthcare | financial | insurance | education)
 
 Vertical choice usually implies sector; override only when the customer explicitly needs a different sector profile.
 
-Controls in `evidence-map.json` can be tagged **`sectors`**: exclusive rows for `government`, `healthcare`, `financial`, or `insurance`; untagged rows apply to every profile’s commercial baseline.
+Controls in `evidence-map.json` can be tagged **`sectors`**: exclusive rows for `government`, `healthcare`, `financial`, `insurance`, or `education`; untagged rows apply to every profile’s commercial baseline.
 
 | Flag | When to use |
 |------|-------------|
-| **`--commercial`** (default) | Cross-industry private sector — excludes government-, healthcare-, financial-, and insurance-only rows. |
+| **`--commercial`** (default) | Cross-industry private sector — excludes government-, healthcare-, financial-, insurance-, and education-only rows. |
 | **`--government`** | US state/federal — commercial baseline **plus** FedRAMP, OMB, CJIS, IRS 1075 (§3.11), DoD IL/CMMC. |
 | **`--healthcare`** | Payers/providers — commercial baseline **plus** HIPAA/CMS/Section 1557/UR; includes insurer NAIC row when tagged for health payer. |
 | **`--financial`** | Banking, lending, payments — commercial baseline **plus** PCI, ECOA/FCRA, GLBA/NYDFS. |
 | **`--insurance`** | P&C or insurer operations — commercial baseline **plus** NAIC AI governance and UR/claims themes. |
+| **`--education`** | Schools, colleges, and their vendors — commercial baseline **plus** FERPA/PPRA student-record themes (§3.21). |
 
-Also: **`--sector commercial|government|healthcare|financial|insurance`**. Legacy **`--deployment us-government`** → `government`.
+Also: **`--sector commercial|government|healthcare|financial|insurance|education`**. Legacy **`--deployment us-government`** → `government`.
 
 Full switch reference: **`references/skill-overview.md`**.
 
 **If the user did not pass a sector flag and vertical did not resolve it:**
 
 1. Infer from AVA artifacts (`--ava-design`, lifecycle `sage-agent.json` / `design-artifact.json`, `spec-artifact.md`, AXL spec).
-2. If inference is **low confidence** or **ambiguous**, use **AskQuestion** for **Commercial**, **Government**, or **Healthcare**.
+2. If inference is **low confidence** or **ambiguous**, use **AskQuestion** for **Commercial**, **Government**, **Healthcare**, **Financial**, **Insurance**, or **Education**.
 
 The generator prints `avaComplianceChecker: sector_inference` when it needs user confirmation.
 
@@ -236,7 +237,7 @@ Edit **`data/evidence-map.json`**: keywords, `sectors`, `possible_fines`, citati
 
 | Path | Role |
 |------|------|
-| `assets/AI_and_Virtual_Agent_Laws_Cases_and_Compliance_Standards.md` | Sole legal/compatibility source (v1.13) |
+| `assets/AI_and_Virtual_Agent_Laws_Cases_and_Compliance_Standards.md` | Sole legal/compatibility source (v1.15) |
 | `references/skill-overview.md` / `.html` | Coverage, workflow, and CLI switch reference (HTML for facilitators) |
 | `data/ava-market-verticals.json` | Vertical → sector + optional `ava-role` |
 | `data/evidence-map.json` | Keyword → control → remediation |

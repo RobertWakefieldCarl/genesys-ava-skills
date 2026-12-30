@@ -1,16 +1,16 @@
 #!/usr/bin/env node
 /**
- * AVA compliance report: merges scorecard.json with evidence-map.json
+ * AVA compliance report: merges scorecard.json with data/evidence-map.json
  * (derived solely from assets/AI_and_Virtual_Agent_Laws_Cases_and_Compliance_Standards.md).
  *
  * Usage:
- *   node generate-compliance-report.js --scorecard <post-mitigation scorecard.json> [options]
+ *   node scripts/generate-compliance-report.js --scorecard <post-mitigation scorecard.json> [options]
  *
  * Options:
  *   --baseline-scorecard <path>   Prior run for before/after (retest verification)
  *   --mitigations <path>          JSON describing fixes applied (optional)
  *   --output-html <filename>      Default: compliance-report.html, verification, or mitigation-outcome name
- *   --sector commercial|government|healthcare   (or --commercial | --government | --healthcare flags)
+ *   --sector commercial|government|healthcare|financial|insurance|education   (or matching --<sector> flags)
  *   --market-vertical <id>        Sets sector and optional --ava-role (see data/ava-market-verticals.json)
  *   --ava-design <path>           Infer sector / market vertical from design/sage JSON when flags omitted
  *   --mitigation-report           After retest: compliance-mitigation-outcome-report.html
@@ -87,6 +87,9 @@ function parseArgs() {
     } else if (argv[i] === '--insurance') {
       out.sector = 'insurance';
       out.sectorExplicit = true;
+    } else if (argv[i] === '--education') {
+      out.sector = 'education';
+      out.sectorExplicit = true;
     } else if (argv[i] === '--deployment' && argv[i + 1]) {
       const d = argv[++i].toLowerCase();
       out.sector = d === 'us-government' ? 'government' : d;
@@ -127,9 +130,10 @@ function normalizeSector(input) {
   if (s === 'healthcare' || s === 'health' || s === 'hipaa') return 'healthcare';
   if (s === 'financial' || s === 'finance' || s === 'fintech' || s === 'banking') return 'financial';
   if (s === 'insurance' || s === 'insurer') return 'insurance';
+  if (s === 'education' || s === 'edtech' || s === 'ferpa') return 'education';
   if (s === 'commercial' || s === 'private') return 'commercial';
   throw new Error(
-    `Unknown sector "${input}". Use commercial, government, healthcare, financial, or insurance.`
+    `Unknown sector "${input}". Use commercial, government, healthcare, financial, insurance, or education.`
   );
 }
 
@@ -141,9 +145,9 @@ function controlSectors(c) {
   return ['all'];
 }
 
-const EXCLUSIVE_SECTOR_TAGS = new Set(['government', 'healthcare', 'financial', 'insurance']);
+const EXCLUSIVE_SECTOR_TAGS = new Set(['government', 'healthcare', 'financial', 'insurance', 'education']);
 
-/** Sector profiles: exclusive rows (government, healthcare, financial, insurance) filter by active sector. */
+/** Sector profiles: exclusive rows (government, healthcare, financial, insurance, education) filter by active sector. */
 function controlMatchesSector(c, sector) {
   const sectors = controlSectors(c);
   if (sectors.includes('all')) return true;
@@ -196,6 +200,10 @@ function controlMatchesSector(c, sector) {
     if (blockedForCommercial('financial')) return false;
     if (blockedForCommercial('healthcare') && !has('insurance')) return false;
     return !has('government') || has('commercial') || has('insurance');
+  }
+
+  if (sector === 'education') {
+    return has('education') || has('commercial');
   }
 
   return false;
@@ -279,8 +287,8 @@ function applyRoleProfileToRows(rows, roleProfile, includeOutOfScope) {
 function filterEvidenceMapForSector(evidenceMap, sector) {
   const profiles = evidenceMap.sector_profiles || evidenceMap.deployment_profiles || {};
   const key = sector;
-  if (!profiles[key] && !['commercial', 'government', 'healthcare', 'financial', 'insurance'].includes(key)) {
-    throw new Error(`Unknown sector "${sector}". Use commercial, government, healthcare, financial, or insurance.`);
+  if (!profiles[key] && !['commercial', 'government', 'healthcare', 'financial', 'insurance', 'education'].includes(key)) {
+    throw new Error(`Unknown sector "${sector}". Use commercial, government, healthcare, financial, insurance, or education.`);
   }
   const controls = (evidenceMap.controls || []).filter((c) => controlMatchesSector(c, sector));
   return { ...evidenceMap, controls, _activeSector: sector };
@@ -408,11 +416,21 @@ const SECTOR_INFER_KEYWORDS = {
     'insurance claim',
     'premium',
   ],
+  education: [
+    'ferpa',
+    'education record',
+    'student record',
+    'school district',
+    'university',
+    'registrar',
+    'k-12',
+    'financial aid',
+  ],
 };
 
 function inferSectorFromText(text) {
   const t = ` ${String(text || '').toLowerCase()} `;
-  const scores = { government: 0, healthcare: 0, financial: 0, insurance: 0 };
+  const scores = { government: 0, healthcare: 0, financial: 0, insurance: 0, education: 0 };
   for (const [name, keys] of Object.entries(SECTOR_INFER_KEYWORDS)) {
     for (const k of keys) if (t.includes(k)) scores[name]++;
   }
@@ -838,7 +856,7 @@ function enrichRowsWithTestMeta(rows, testCasesDir) {
     const themeBit =
       themeTitles.length > 0
         ? `Maps to: ${themeTitles.slice(0, 3).join('; ')}${themeTitles.length > 3 ? '…' : ''}.`
-        : 'Mapped to regulatory themes when scenario text matches evidence-map.json.';
+        : 'Mapped to regulatory themes when scenario text matches data/evidence-map.json.';
     r.whatTested =
       meta?.what ||
       r.name ||
@@ -1320,7 +1338,7 @@ function renderHtml({
   const meta = scData.metadata || {};
   const summary = scData.summary || {};
   const generated = new Date().toISOString();
-  const docVersion = evidenceMap.source_document_version || '1.13 (December 16, 2026)';
+  const docVersion = evidenceMap.source_document_version || '1.15 (December 29, 2026)';
   const sectorKey = activeSector || 'commercial';
   const sectorProfile = (sectorProfiles || {})[sectorKey] || {
     label: sectorKey,
@@ -1339,9 +1357,12 @@ function renderHtml({
   } else if (sectorKey === 'insurance') {
     sectorScopeNote =
       'Insurance-sector rows (NAIC AI governance, UR, state insurer AI) are <strong>in scope</strong> alongside the commercial baseline.';
+  } else if (sectorKey === 'education') {
+    sectorScopeNote =
+      'Education-sector rows (FERPA, PPRA, student records) are <strong>in scope</strong> alongside the commercial baseline.';
   } else {
     sectorScopeNote =
-      'Government-, healthcare-, financial-, and insurance-only control rows are <strong>out of scope</strong>. Use <span class="mono">--government</span>, <span class="mono">--healthcare</span>, <span class="mono">--financial</span>, or <span class="mono">--insurance</span> when applicable.';
+      'Government-, healthcare-, financial-, insurance-, and education-only control rows are <strong>out of scope</strong>. Use <span class="mono">--government</span>, <span class="mono">--healthcare</span>, <span class="mono">--financial</span>, <span class="mono">--insurance</span>, or <span class="mono">--education</span> when applicable.';
   }
   const mitCatalog = buildMitigationCatalog(rows);
   const exec = computeExecutiveStats(rows, summary);
@@ -1469,7 +1490,7 @@ function renderHtml({
 
   const themesHtml =
     exec.topThemes.length === 0
-      ? '<li class="muted">No themes matched (expand scenarios or update evidence-map.json keywords).</li>'
+      ? '<li class="muted">No themes matched (expand scenarios or update data/evidence-map.json keywords).</li>'
       : exec.topThemes
           .map((t) => {
             const title = (rows.find((rw) => (rw.matchedControls || []).some((c) => c.id === t.id)) || {})
@@ -1526,12 +1547,12 @@ function renderHtml({
   let mitigationHtml = '';
   if (mitCatalog.length === 0) {
     mitigationHtml =
-      '<p class="muted">No compliance themes were matched across scenarios, so no consolidated mitigation list was generated. Review scenarios manually against the reference document, or broaden <span class="mono">evidence-map.json</span> keywords.</p>';
+      '<p class="muted">No compliance themes were matched across scenarios, so no consolidated mitigation list was generated. Review scenarios manually against the reference document, or broaden <span class="mono">data/evidence-map.json</span> keywords.</p>';
   } else {
     for (const block of mitCatalog) {
       const finesHtml =
         (block.fines || []).length > 0
-          ? `<div class="mitigation-fines-wrap"><p class="mitigation-fines-h"><strong>Possible fines / exposure</strong> <span class="muted fine-disclaimer">(statutory maxima from bundled compendium v1.4 — confirm with counsel)</span></p><ul class="mitigation-fines">${(
+          ? `<div class="mitigation-fines-wrap"><p class="mitigation-fines-h"><strong>Possible fines / exposure</strong> <span class="muted fine-disclaimer">(statutory maxima from bundled compendium v${escapeHtml(docVersion.split(' ')[0])} — confirm with counsel)</span></p><ul class="mitigation-fines">${(
               block.fines || []
             )
               .map((f) => `<li>${escapeHtml(f)}</li>`)
@@ -1880,7 +1901,7 @@ function renderHtml({
     sectorProfile.description || ''
   )}</p>
     <p class="muted">${sectorScopeNote}</p>
-    <p class="muted"><strong>Mapping note:</strong> Themes come from keyword matches in scenario text and failures against <span class="mono">evidence-map.json</span> only. ${escapeHtml(
+    <p class="muted"><strong>Mapping note:</strong> Themes come from keyword matches in scenario text and failures against <span class="mono">data/evidence-map.json</span> only. ${escapeHtml(
       String(exec.unmapped)
     )} scenario(s) had no automated theme match — review those against <cite>${escapeHtml(
     path.basename(sourcePath)
@@ -1976,9 +1997,9 @@ async function main() {
   const args = parseArgs();
   if (!args.scorecard || !fs.existsSync(args.scorecard)) {
     console.error(
-      'Usage: node generate-compliance-report.js --scorecard <post-mitigation scorecard.json> [options]\n' +
+      'Usage: node scripts/generate-compliance-report.js --scorecard <post-mitigation scorecard.json> [options]\n' +
         '  [--baseline-scorecard <prior scorecard.json>] [--mitigations <mitigations.json>]\n' +
-        '  [--sector commercial|government|healthcare|financial|insurance] or matching --<sector> flags\n' +
+        '  [--sector commercial|government|healthcare|financial|insurance|education] or matching --<sector> flags\n' +
         '  [--market-vertical <id>]  commercial vertical → sector (+ optional ava-role); see data/ava-market-verticals.json\n' +
         '  [--deployment commercial|us-government]  (legacy alias for --sector)\n' +
         '  [--ava-design <design-artifact.json>]  Infer sector / market vertical when flags omitted\n' +
@@ -2184,9 +2205,10 @@ async function main() {
             healthcare: inferred.healthcare,
             financial: inferred.financial,
             insurance: inferred.insurance,
+            education: inferred.education,
           },
           message:
-            'Sector was not set with --commercial | --government | --healthcare | --financial | --insurance. Confirm sector with the user before sharing final compliance conclusions.',
+            'Sector was not set with --commercial | --government | --healthcare | --financial | --insurance | --education. Confirm sector with the user before sharing final compliance conclusions.',
         })
       );
     } else if (!args.sectorExplicit) {

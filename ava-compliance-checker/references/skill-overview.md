@@ -8,14 +8,14 @@ The generator:
 
 1. Loads scenario pass/fail text from the scorecard.
 2. Matches keywords and failure patterns to **control themes** in `data/evidence-map.json`.
-3. Cites **only** the bundled research compendium (`assets/AI_and_Virtual_Agent_Laws_Cases_and_Compliance_Standards.md`, currently **v1.13**).
+3. Cites **only** the bundled research compendium (`assets/AI_and_Virtual_Agent_Laws_Cases_and_Compliance_Standards.md`, currently **v1.15**).
 4. Writes artifacts under `axl-sessions/AXL-<customer>/compliance/<run-id>/` (scorecard snapshot, MD copy, `compliance-run.json`, reports).
 
 **Not legal advice.** Reports include a Genesys disclaimer; counsel must confirm applicability.
 
 ## What it covers
 
-The compendium spans **US federal, state, and local law**, **EU/UK/worldwide** entries, **AI SMS/email worldwide (v1.8 §1.11)**, **court cases** (§§2.12–2.17), and **organizational standards** (PCI, HIPAA, FedRAMP, OWASP §3.12, ADA §3.13, messaging §3.14, IRS 1075 §3.11, etc.).
+The compendium spans **US federal, state, and local law**, **EU/UK/worldwide** entries, **AI SMS/email worldwide (v1.8 §1.11)**, **court cases** (§§2.12–2.18), and **organizational standards** (PCI, HIPAA, FedRAMP, OWASP §3.12, ADA §3.13, messaging §3.14, IRS 1075 §3.11, FERPA §3.21, etc.).
 
 The evidence map groups scorecard signals into themes such as:
 
@@ -29,6 +29,7 @@ The evidence map groups scorecard signals into themes such as:
 | **GLBA / NYDFS** (`financial-banking-safeguards`) | Part 3 §3.3, §3.11.4 — **financial sector** |
 | **Insurance / NAIC / UR** (`insurance-naic`) | Part 3 §3.3 — **insurance sector** (also health payer with `--healthcare`) |
 | HIPAA / PHI | **healthcare sector** |
+| **FERPA / PPRA student records** (`student-records-ferpa`) | Part 3 §3.21, Part 2 §2.18 — **education sector** |
 | FedRAMP / OMB / CJIS / IRS | **government sector** |
 | OWASP LLM + Agentic 2026 | Part 3 §3.12 |
 | ADA / WCAG | Part 3 §3.13 |
@@ -57,11 +58,12 @@ Always resolve **market vertical** (what business the AVA serves) before final l
 
 | Switch | Profile |
 |--------|---------|
-| `--commercial` | Default cross-industry private sector; **excludes** government-, healthcare-, financial-, and insurance-only rows |
+| `--commercial` | Default cross-industry private sector; **excludes** government-, healthcare-, financial-, insurance-, and education-only rows |
 | `--government` | Commercial baseline **+** FedRAMP, OMB, CJIS, IRS 1075, DoD/CMMC |
 | `--healthcare` | Commercial baseline **+** HIPAA, CMS, Section 1557, UR |
 | `--financial` | Commercial baseline **+** PCI, ECOA/FCRA, GLBA/NYDFS |
 | `--insurance` | Commercial baseline **+** NAIC AI governance, insurer UR / claims |
+| `--education` | Commercial baseline **+** FERPA/PPRA student records |
 | `--sector <name>` | Same values as above |
 | `--market-vertical <id>` | Sets sector (+ optional `--ava-role`); see `data/ava-market-verticals.json` |
 

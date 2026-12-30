@@ -59,9 +59,9 @@
     },
     "education": {
       "label": "Education / EdTech",
-      "sector": "commercial",
-      "description": "Students and guardians — COPPA and companion-chat rules where minors appear.",
-      "inference_keywords": ["student", "school", "ferpa", "minor", "parent", "coppa", "university"]
+      "sector": "education",
+      "description": "Students and guardians — FERPA/PPRA student records (§3.21); COPPA and companion-chat rules where minors appear.",
+      "inference_keywords": ["student", "school", "ferpa", "education record", "coppa", "university"]
     }
   }
 }

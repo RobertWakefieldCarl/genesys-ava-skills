@@ -319,7 +319,7 @@ Skills in this repository that are **not** shipped in the official `ava-mcp` whe
 
 | Skill | Folder | Install |
 | ----- | ------ | ------- |
-| **ava-compliance-checker** | [`ava-compliance-checker/`](./ava-compliance-checker/) | Run `install.ps1` or `install.sh` inside that folder, or copy to `~/.cursor/skills/ava-compliance-checker`. Maps `ava-evaluate` scorecards to the bundled laws/compendium report (v1.4.3). |
+| **ava-compliance-checker** | [`ava-compliance-checker/`](./ava-compliance-checker/) | Run `install.ps1` or `install.sh` inside that folder, or copy to `~/.cursor/skills/ava-compliance-checker`. Maps `ava-evaluate` scorecards to the bundled laws/compendium report (v1.15.0). |
 
 See each skill's `SKILL.md` and `README.md` for usage.
 

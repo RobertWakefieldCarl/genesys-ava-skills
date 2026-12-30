@@ -19,13 +19,13 @@ Compliance themes depend on **what the AVA does** and **which market** it serves
 | `telecom-outbound` | commercial | TCPA, STIR/SHAKEN |
 | `domain-brokerage` | commercial | + `godaddy-dbs` role profile |
 | `retail-ecommerce` | commercial | BOT laws, CCPA-style privacy |
-| `education` | commercial | COPPA, companion-chat (minors) |
+| `education` | **education** | FERPA, PPRA (§3.21), COPPA, companion-chat (minors) |
 
 ## Agent question (when unsure)
 
 Use **AskQuestion** with the vertical labels above, or ask in voice on a call:
 
-> “Which market vertical should we use for this compliance pass — for example general commercial, financial services, healthcare payer/provider, government, telecom outbound, or domain brokerage?”
+> “Which market vertical should we use for this compliance pass — for example general commercial, financial services, healthcare payer/provider, government, education, telecom outbound, or domain brokerage?”
 
 Generator stdout may include `needsUserMarketVertical: true` when inference is weak.
 

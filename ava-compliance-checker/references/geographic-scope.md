@@ -1,6 +1,6 @@
 # Geographic scope (compliance run)
 
-Before you present legal conclusions, confirm **where the AVA’s customers and channels operate**. The generator can filter `evidence-map.json` control rows by region.
+Before you present legal conclusions, confirm **where the AVA’s customers and channels operate**. The generator can filter `data/evidence-map.json` control rows by region.
 
 ## Ask the facilitator (multi-select)
 
